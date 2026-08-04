@@ -5,17 +5,18 @@ import { useState, useEffect, useRef } from 'react'
 const projects = [
   {
     id: 1,
-    title: 'EduLearn',
+    title: 'Eyalama Adventures Redesign',
     description:
-      'A clean, modern landing page for an online learning platform. Showcases courses and instructors with a focus on user engagement and conversion.',
-    tech: ['React.js', 'Tailwind CSS', 'JavaScript'],
-    link: 'https://edulearn-theta.vercel.app',
+      'A premium redesign of Eyalama Adventures, a leading tour, wildlife safari, and car rental portal in Uganda, optimized for user experience and higher booking conversions.',
+    tech: ['React.js', 'Tailwind CSS', 'Vite'],
+    link: 'https://eyalama-redesign.vercel.app/',
     icon: (
       <svg viewBox="0 0 64 64" className="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="8" fill="rgba(0,229,196,0.08)" />
-        <path d="M12 20h40M12 28h28M12 36h32M12 44h20" stroke="#00e5c4" strokeWidth="2.5" strokeLinecap="square"/>
-        <rect x="36" y="30" width="18" height="18" rx="2" fill="none" stroke="#00e5c4" strokeWidth="2"/>
-        <path d="M40 39l3 3 5-6" stroke="#00e5c4" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter"/>
+        <rect width="64" height="64" rx="8" fill="rgb(var(--accent) / 0.08)" />
+        <circle cx="32" cy="32" r="18" stroke="rgb(var(--accent))" strokeWidth="2.5" />
+        <path d="M32 32l8-8-4 12-4-4z" fill="rgb(var(--accent))" />
+        <path d="M32 32l-8 8 4-12 4 4z" fill="rgb(var(--accent))" opacity="0.5" />
+        <circle cx="32" cy="32" r="2.5" fill="rgb(var(--accent))" />
       </svg>
     ),
   },
@@ -28,9 +29,9 @@ const projects = [
     link: 'https://almaar-consultation-agency.vercel.app/',
     icon: (
       <svg viewBox="0 0 64 64" className="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="8" fill="rgba(0,229,196,0.08)" />
-        <path d="M16 20h32v20H28l-8 8v-8h-4V20z" fill="none" stroke="#00e5c4" strokeWidth="2.5" strokeLinejoin="miter"/>
-        <path d="M24 28h16M24 34h10" stroke="#00e5c4" strokeWidth="2.5" strokeLinecap="square"/>
+        <rect width="64" height="64" rx="8" fill="rgb(var(--accent) / 0.08)" />
+        <path d="M16 20h32v20H28l-8 8v-8h-4V20z" fill="none" stroke="rgb(var(--accent))" strokeWidth="2.5" strokeLinejoin="miter"/>
+        <path d="M24 28h16M24 34h10" stroke="rgb(var(--accent))" strokeWidth="2.5" strokeLinecap="square"/>
       </svg>
     ),
   },
@@ -43,11 +44,11 @@ const projects = [
     link: 'https://music-app-one-smoky.vercel.app',
     icon: (
       <svg viewBox="0 0 64 64" className="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="8" fill="rgba(0,229,196,0.08)" />
-        <circle cx="22" cy="46" r="6" fill="none" stroke="#00e5c4" strokeWidth="2"/>
-        <circle cx="46" cy="42" r="6" fill="none" stroke="#00e5c4" strokeWidth="2"/>
-        <path d="M28 46V18l24-4v24" stroke="#00e5c4" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter"/>
-        <path d="M34 22l12-2" stroke="#00e5c4" strokeWidth="1.5" strokeLinecap="square"/>
+        <rect width="64" height="64" rx="8" fill="rgb(var(--accent) / 0.08)" />
+        <circle cx="22" cy="46" r="6" fill="none" stroke="rgb(var(--accent))" strokeWidth="2"/>
+        <circle cx="46" cy="42" r="6" fill="none" stroke="rgb(var(--accent))" strokeWidth="2"/>
+        <path d="M28 46V18l24-4v24" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter"/>
+        <path d="M34 22l12-2" stroke="rgb(var(--accent))" strokeWidth="1.5" strokeLinecap="square"/>
       </svg>
     ),
   },
@@ -79,41 +80,10 @@ function useReveal() {
   return ref
 }
 
-// ─── Pixel Block Decoration (inspired by inspo) ────────────────────────────────
-
-function PixelBlocks({ side = 'right' }) {
-  const blocks = [
-    { top: '5%', size: 56, opacity: 0.07 },
-    { top: '12%', size: 32, opacity: 0.05 },
-    { top: '22%', size: 80, opacity: 0.04 },
-    { top: '35%', size: 24, opacity: 0.09 },
-    { top: '50%', size: 48, opacity: 0.05 },
-    { top: '65%', size: 64, opacity: 0.04 },
-    { top: '78%', size: 36, opacity: 0.07 },
-    { top: '88%', size: 20, opacity: 0.06 },
-  ]
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {blocks.map((b, i) => (
-        <div
-          key={i}
-          className="absolute"
-          style={{
-            [side]: `-${b.size / 2}px`,
-            top: b.top,
-            width: b.size,
-            height: b.size,
-            background: `rgba(0, 229, 196, ${b.opacity})`,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
 
-function Navbar({ menuOpen, setMenuOpen }) {
+function Navbar({ menuOpen, setMenuOpen, theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -132,7 +102,7 @@ function Navbar({ menuOpen, setMenuOpen }) {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-navy/95 backdrop-blur-md border-b border-white/5' : 'bg-transparent'
+        scrolled ? 'bg-navy/95 backdrop-blur-md border-b border-border-color/10' : 'bg-transparent'
       }`}
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -151,6 +121,26 @@ function Navbar({ menuOpen, setMenuOpen }) {
               {l.label}
             </a>
           ))}
+          
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-navy-light text-text-secondary hover:text-text-primary transition-colors focus:outline-none"
+            aria-label="Toggle theme"
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? (
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
+            ) : (
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+            )}
+          </button>
+
           <a href="mailto:jerometechguy@gmail.com" className="btn-primary text-xs py-2 px-5">
             Hire Me
           </a>
@@ -169,7 +159,7 @@ function Navbar({ menuOpen, setMenuOpen }) {
       </div>
 
       {/* Mobile menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? 'max-h-64 border-b border-white/5' : 'max-h-0'}`}>
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? 'max-h-80 border-b border-border-color/10' : 'max-h-0'}`}>
         <div className="bg-navy-light px-6 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <a
@@ -181,6 +171,33 @@ function Navbar({ menuOpen, setMenuOpen }) {
               {l.label}
             </a>
           ))}
+          
+          {/* Mobile theme toggle */}
+          <div className="flex items-center justify-between border-t border-border-color/10 pt-4 mt-2">
+            <span className="text-sm text-text-secondary font-medium">Theme</span>
+            <button
+              onClick={toggleTheme}
+              className="flex items-center gap-2 py-1.5 px-3 border border-border-color text-text-primary text-xs rounded"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5" />
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                  </svg>
+                  <span>Light Mode</span>
+                </>
+              ) : (
+                <>
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                  <span>Dark Mode</span>
+                </>
+              )}
+            </button>
+          </div>
+
           <a href="mailto:jerometechguy@gmail.com" className="btn-primary text-xs py-2 px-5 self-start mt-2">
             Hire Me
           </a>
@@ -211,24 +228,7 @@ function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center mosaic-bg overflow-hidden" id="hero">
-      <PixelBlocks side="right" />
-      <PixelBlocks side="left" />
-
-      {/* Subtle radial gradient glow */}
-      <div
-        className="pointer-events-none absolute"
-        style={{
-          top: '20%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '600px',
-          height: '600px',
-          background: 'radial-gradient(ellipse, rgba(0,229,196,0.05) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-32 pb-20 w-full">
+      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-32 pb-20 w-full flex items-center justify-between">
         <div className="max-w-2xl">
           {/* Eyebrow */}
           <div className="section-marker mb-6">
@@ -242,9 +242,9 @@ function HeroSection() {
           </h1>
 
           {/* Typed role */}
-          <div className="mt-4 mb-6 font-mono text-teal text-lg sm:text-xl font-medium tracking-wide flex items-center gap-1">
+          <div className="mt-3 mb-6 font-sans font-semibold text-text-primary text-xl sm:text-2xl flex items-center gap-1">
             <span>{typed}</span>
-            <span className="inline-block w-0.5 h-5 bg-teal animate-blink" />
+            <span className="inline-block w-0.5 h-6 bg-teal animate-blink" />
           </div>
 
           {/* Tagline */}
@@ -255,11 +255,11 @@ function HeroSection() {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap gap-4">
-            <a href="#projects" className="btn-solid">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="#projects" className="btn-solid flex items-center gap-2">
               View My Work
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="2" d="M5 12h14M12 5l7 7-7 7"/>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </a>
             <a href="#contact" className="btn-primary">
@@ -267,50 +267,57 @@ function HeroSection() {
             </a>
           </div>
 
-          {/* Floating code snippets — subtle decorative elements */}
-          <div className="mt-16 flex gap-8 flex-wrap">
-            {['React.js', 'Django', 'Tailwind CSS'].map((t) => (
-              <span key={t} className="floating-code opacity-40 text-xs">
-                &lt;{t} /&gt;
-              </span>
-            ))}
+          {/* Monospace tags with mint green brackets */}
+          <div className="mt-12 flex gap-6 text-sm font-mono text-text-secondary">
+            <div>
+              <span className="text-mint font-semibold">&lt;</span>
+              <span className="text-text-primary font-sans font-medium">React.js</span>
+              <span className="text-mint font-semibold"> /&gt;</span>
+            </div>
+            <div>
+              <span className="text-mint font-semibold">&lt;</span>
+              <span className="text-text-primary font-sans font-medium">Django</span>
+              <span className="text-mint font-semibold"> /&gt;</span>
+            </div>
+            <div>
+              <span className="text-mint font-semibold">&lt;</span>
+              <span className="text-text-primary font-sans font-medium">Tailwind CSS</span>
+              <span className="text-mint font-semibold"> /&gt;</span>
+            </div>
           </div>
         </div>
 
-        {/* Hero illustration — geometric dev icon */}
-        <div
-          className="absolute right-6 top-1/2 -translate-y-1/2 hidden lg:block"
-          style={{ animation: 'float 5s ease-in-out infinite' }}
-          aria-hidden="true"
-        >
-          <div className="relative w-72 h-72">
-            {/* Outer ring */}
-            <div className="absolute inset-0 border border-teal/10 rounded-full" />
-            <div className="absolute inset-6 border border-teal/15 rounded-full" />
-
-            {/* Central icon */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-36 h-36 bg-navy-card border border-teal/20 flex items-center justify-center"
-                style={{ boxShadow: '0 0 40px rgba(0,229,196,0.08)' }}>
-                <svg viewBox="0 0 80 80" className="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M20 30L8 40l12 10" stroke="#00e5c4" strokeWidth="2.5" strokeLinecap="square" strokeLinejoin="miter"/>
-                  <path d="M60 30l12 10-12 10" stroke="#00e5c4" strokeWidth="2.5" strokeLinecap="square" strokeLinejoin="miter"/>
-                  <path d="M50 20L30 60" stroke="rgba(0,229,196,0.4)" strokeWidth="2" strokeLinecap="square"/>
-                </svg>
-              </div>
+        {/* Hero illustration — macOS Terminal Mockup */}
+        <div className="relative w-80 bg-navy border border-border-color rounded-lg shadow-2xl overflow-hidden font-mono text-[11px] leading-relaxed hidden lg:block" aria-hidden="true">
+          {/* Top Bar */}
+          <div className="bg-navy-light px-4 py-2.5 flex items-center gap-1.5 border-b border-border-color">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+            <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+            <div className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
+            <span className="text-[10px] text-text-muted mx-auto font-sans font-medium">terminal — portfolio</span>
+          </div>
+          {/* Terminal Content */}
+          <div className="p-5 text-text-secondary space-y-3">
+            <div>
+              <span className="text-teal font-semibold">$</span> npx create-react-app jerome-portfolio
             </div>
-
-            {/* Corner dots */}
-            {[0, 90, 180, 270].map((deg) => (
-              <div
-                key={deg}
-                className="absolute w-2 h-2 bg-teal/40"
-                style={{
-                  top: `calc(50% + ${Math.sin((deg * Math.PI) / 180) * 130}px - 4px)`,
-                  left: `calc(50% + ${Math.cos((deg * Math.PI) / 180) * 130}px - 4px)`,
-                }}
-              />
-            ))}
+            <div className="text-text-muted text-[10px]">
+              Creating a new React app in /workspace/jerome-portfolio...
+            </div>
+            <div>
+              <span className="text-teal font-semibold">$</span> cat skills.json
+            </div>
+            <div className="text-text-primary text-[10px] leading-tight">
+              {`{
+  "frontend": ["React", "Vite", "TailwindCSS"],
+  "backend": ["Django", "Python", "REST APIs"],
+  "location": "Kampala, Uganda"
+}`}
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-teal font-semibold">$</span> npm run dev
+              <span className="inline-block w-1.5 h-3.5 bg-teal animate-blink" />
+            </div>
           </div>
         </div>
       </div>
@@ -329,7 +336,7 @@ function ProjectCard({ project, delay = 0 }) {
     <div
       ref={ref}
       onClick={() => window.open(project.link, '_blank', 'noopener,noreferrer')}
-      className="reveal card-hover bg-navy-card border border-white/8 flex flex-col cursor-pointer"
+      className="reveal card-hover bg-navy-card border border-border-color flex flex-col cursor-pointer"
       style={{ transitionDelay: `${delay}ms` }}
     >
       {/* Card top bar */}
@@ -378,7 +385,6 @@ function ProjectsSection() {
 
   return (
     <section id="projects" className="relative py-24 bg-navy-light overflow-hidden">
-      <PixelBlocks side="right" />
 
       <div className="max-w-5xl mx-auto px-6">
         <div ref={titleRef} className="reveal mb-14">
@@ -406,7 +412,6 @@ function AboutSection() {
 
   return (
     <section id="about" className="relative py-24 mosaic-bg overflow-hidden">
-      <PixelBlocks side="left" />
 
       <div className="max-w-5xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-start">
@@ -416,13 +421,9 @@ function AboutSection() {
 
             {/* Avatar placeholder */}
             <div className="mb-8 flex flex-col items-start gap-6">
-              <div
-                className="w-24 h-24 border-2 border-teal/40 flex items-center justify-center bg-navy-card"
-                style={{ boxShadow: '0 0 30px rgba(0,229,196,0.1)' }}
-              >
-                <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none">
-                  <circle cx="32" cy="22" r="12" stroke="#00e5c4" strokeWidth="2"/>
-                  <path d="M8 56c0-13.3 10.7-24 24-24s24 10.7 24 24" stroke="#00e5c4" strokeWidth="2" strokeLinecap="square"/>
+              <div className="w-24 h-24 rounded-full border border-border-color flex items-center justify-center bg-navy-light overflow-hidden shadow-sm">
+                <svg viewBox="0 0 24 24" className="w-14 h-14 text-text-muted" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                 </svg>
               </div>
 
@@ -436,7 +437,7 @@ function AboutSection() {
               <div className="flex gap-4">
                 <a
                   href="mailto:jerometechguy@gmail.com"
-                  className="text-text-muted hover:text-teal transition-colors p-2 border border-white/8 hover:border-teal/30"
+                  className="text-text-muted hover:text-teal transition-colors p-2 border border-border-color hover:border-teal/30"
                   aria-label="Email"
                   title="Email"
                 >
@@ -448,7 +449,7 @@ function AboutSection() {
                   href="https://github.com/JeromeKasagga"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-text-muted hover:text-teal transition-colors p-2 border border-white/8 hover:border-teal/30"
+                  className="text-text-muted hover:text-teal transition-colors p-2 border border-border-color hover:border-teal/30"
                   aria-label="GitHub"
                   title="GitHub"
                 >
@@ -460,7 +461,7 @@ function AboutSection() {
                   href="https://wa.me/256761577607"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-text-muted hover:text-teal transition-colors p-2 border border-white/8 hover:border-teal/30"
+                  className="text-text-muted hover:text-teal transition-colors p-2 border border-border-color hover:border-teal/30"
                   aria-label="WhatsApp"
                   title="WhatsApp"
                 >
@@ -516,7 +517,6 @@ function ContactSection() {
 
   return (
     <section id="contact" className="relative py-24 bg-navy-light overflow-hidden">
-      <PixelBlocks side="left" />
 
       <div className="max-w-5xl mx-auto px-6">
         <div ref={titleRef} className="reveal mb-14">
@@ -629,7 +629,7 @@ function ContactForm() {
             value={form.name}
             onChange={handleChange}
             placeholder="Your name"
-            className="w-full bg-navy border border-white/10 text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors"
+            className="w-full bg-navy border border-border-color text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors"
           />
         </div>
         <div>
@@ -642,7 +642,7 @@ function ContactForm() {
             value={form.email}
             onChange={handleChange}
             placeholder="your@email.com"
-            className="w-full bg-navy border border-white/10 text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors"
+            className="w-full bg-navy border border-border-color text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors"
           />
         </div>
         <div>
@@ -655,7 +655,7 @@ function ContactForm() {
             onChange={handleChange}
             rows={4}
             placeholder="Tell me about your project..."
-            className="w-full bg-navy border border-white/10 text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors resize-none"
+            className="w-full bg-navy border border-border-color text-text-primary text-sm px-4 py-3 focus:outline-none focus:border-teal/50 placeholder:text-text-muted transition-colors resize-none"
           />
         </div>
         <button
@@ -674,7 +674,7 @@ function ContactForm() {
 function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="bg-navy border-t border-white/5 py-8">
+    <footer className="bg-navy border-t border-border-color/10 py-8">
       <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <span className="text-teal font-mono text-sm opacity-60">&lt;/&gt;</span>
@@ -705,6 +705,27 @@ function Footer() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('theme')
+      if (saved) return saved
+    }
+    return 'light'
+  })
+
+  useEffect(() => {
+    const root = window.document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
 
   // Close menu on resize
   useEffect(() => {
@@ -715,7 +736,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} theme={theme} toggleTheme={toggleTheme} />
       <HeroSection />
       <ProjectsSection />
       <AboutSection />
