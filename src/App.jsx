@@ -9,7 +9,7 @@ const projects = [
     description:
       'A premium redesign of Moyo Adventures, a leading tour, wildlife safari, and car rental portal in Uganda, optimized for user experience and higher booking conversions.',
     tech: ['React.js', 'Tailwind CSS', 'Vite'],
-    link: 'https://moyo-safari.vercel.app/,
+    link: 'https://moyo-safari.vercel.app/',
     icon: (
       <svg viewBox="0 0 64 64" className="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="64" height="64" rx="8" fill="rgb(var(--accent) / 0.08)" />
